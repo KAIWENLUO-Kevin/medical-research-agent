@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "literature_glioblastoma",
+    "query": "glioblastoma immunotherapy review",
+    "expected_intent": "literature",
+    "expected_sections": ["pubmed"],
+    "max_results": 2
+  },
+  {
+    "case_id": "trial_glioblastoma",
+    "query": "glioblastoma clinical trial",
+    "expected_intent": "trial",
+    "expected_sections": ["pubmed", "clinical_trials"],
+    "max_results": 2
+  },
+  {
+    "case_id": "safety_semaglutide",
+    "query": "semaglutide safety signals",
+    "expected_intent": "safety",
+    "expected_sections": ["pubmed", "openfda"],
+    "max_results": 2
+  },
+  {
+    "case_id": "mixed_glioblastoma",
+    "query": "glioblastoma clinical trial safety",
+    "expected_intent": "mixed",
+    "expected_sections": ["pubmed", "clinical_trials"],
+    "max_results": 2
+  },
+  {
+    "case_id": "trial_pembrolizumab",
+    "query": "pembrolizumab trial evidence",
+    "expected_intent": "mixed",
+    "expected_sections": ["pubmed", "clinical_trials", "openfda"],
+    "max_results": 2
+  }
+]
