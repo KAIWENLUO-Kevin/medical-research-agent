@@ -1,85 +1,147 @@
 # Medical Research and Trial Agent
 
-An AI portfolio project designed to support internship applications for:
+A healthcare-focused AI application that retrieves and organizes evidence from public biomedical sources for disease, drug, and treatment-related questions.
 
-- AI Application Engineer
+This project is built as a portfolio-quality applied AI system for:
+
 - AI Agent Engineer
-- AI Data Analyst
-- AI Product Manager / AI Product Operations
+- AI Application Engineer
 - AI Application Development Engineer
-- AI Algorithm / Machine Learning / Deep Learning roles
-- Healthcare / Medical AI Agent and Health LLM roles
+- AI Data Analyst
+- Healthcare / Medical AI roles
+- Health LLM and evidence retrieval roles
 
-## Project Goal
+## Overview
 
-Build a healthcare-focused multi-source research agent that helps users answer questions such as:
+Medical research questions are often answered through fragmented manual searches across multiple public databases. This project turns that workflow into a single evidence retrieval pipeline.
 
-- What are the latest studies related to a disease or drug?
-- What clinical trials are currently active?
-- Are there notable safety signals or adverse events from public regulatory data?
-- How can these sources be summarized into a grounded, structured answer?
+Given a user query such as:
 
-The system will retrieve and organize evidence from:
+- `glioblastoma clinical trial safety`
+- `semaglutide safety signals`
+- `pembrolizumab trial evidence`
+
+the system:
+
+1. classifies the query intent
+2. routes retrieval across the right sources
+3. collects literature, trial, and safety evidence
+4. normalizes heterogeneous results into a unified report
+5. exports grounded outputs with source links and lightweight evaluation metrics
+
+## What The System Does
+
+### Inputs
+
+- disease name
+- drug name
+- treatment or research question
+
+### Connected data sources
 
 - PubMed
 - ClinicalTrials.gov
 - openFDA
 
-## Why This Project Matters
+### Output
 
-This project is intentionally designed to prove:
+A structured evidence report containing:
 
-- agent workflow design
-- tool calling and retrieval orchestration
+- PubMed literature findings
+- ClinicalTrials.gov trial results
+- openFDA public adverse event signals
+- source-level comparison
+- evidence ranking
+- citation-linked report export
+
+## Why This Project Is Valuable
+
+This is not a generic medical chatbot.
+
+It is a grounded, multi-source healthcare research assistant that demonstrates:
+
+- multi-tool retrieval orchestration
 - healthcare data source integration
-- evidence-grounded summarization
-- evaluation and quality monitoring
-- product thinking for applied AI systems
+- structured evidence normalization
+- source comparison and ranking
+- report generation and export
+- lightweight evaluation and traceability
+- product-oriented AI application design
 
-## MVP Scope
+## Current Capabilities
 
-The first milestone is intentionally narrow:
-
-1. Accept a disease / drug / research question input
-2. Search PubMed
-3. Return the top relevant papers
-4. Produce a structured summary with citations
-5. Expose the flow through a minimal CLI
-
-## Current Features
-
-- PubMed literature search
-- ClinicalTrials.gov trial search
-- openFDA safety signal search
-- intent routing for literature / trial / safety / mixed queries
-- unified structured report output
-- lightweight agent trace logging
-- deduped / normalized evidence sections
-- source comparison view with sortable evidence ranking
-- grounded, source-linked terminal summaries
-- evaluation set for repeatable quality checks
+- PubMed literature search and metadata parsing
+- ClinicalTrials.gov trial retrieval
+- openFDA safety event retrieval
+- intent routing for `literature`, `trial`, `safety`, and `mixed` queries
+- drug-name extraction for safety workflows
+- unified report generation across heterogeneous sources
+- deduplicated evidence sections
+- heuristic evidence scoring and source comparison
+- lightweight trace logging for recent runs
+- repeatable evaluation cases and scoring
 - Streamlit demo for interactive use
-- JSON / Markdown / text report export
-- recent run history in the demo
+- JSON / Markdown / text export
 
-## Run the Agent
+## System Design
 
-From the project root:
+### Retrieval flow
 
-```bash
-python -m app.main "glioblastoma clinical trial safety" --max-results 5
-```
+1. user submits a medical query
+2. routing logic classifies the query intent
+3. orchestrator calls the relevant external tools
+4. raw outputs are normalized into shared report structures
+5. evidence items are scored, deduplicated, and grouped by source
+6. the system renders a unified report for CLI, artifacts, or Streamlit
 
-Run evaluation:
+### Main components
+
+- [app/routing.py](app/routing.py): intent classification
+- [app/query_utils.py](app/query_utils.py): drug candidate extraction
+- [app/orchestrator.py](app/orchestrator.py): multi-source workflow orchestration
+- [tools/pubmed.py](tools/pubmed.py): PubMed retrieval
+- [tools/clinical_trials.py](tools/clinical_trials.py): ClinicalTrials.gov retrieval
+- [tools/openfda.py](tools/openfda.py): openFDA retrieval
+- [app/report.py](app/report.py): normalization, scoring, comparison, export
+- [app/evaluate.py](app/evaluate.py): evaluation runner
+- [streamlit_app.py](streamlit_app.py): interactive demo
+
+## Evaluation
+
+The project includes a lightweight evaluation set in [eval/cases.json](eval/cases.json).
+
+Current evaluation checks:
+
+- intent classification correctness
+- expected source section coverage
+- item return sufficiency
+- citation coverage
+- warning behavior
+
+Sample evaluation command:
 
 ```bash
 python -m app.evaluate --cases eval/cases.json
 ```
 
-Export evaluation artifacts:
+Export report artifacts:
 
 ```bash
 python -m app.evaluate --cases eval/cases.json --artifacts eval/artifacts
+```
+
+## Quick Start
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the CLI:
+
+```bash
+python -m app.main "glioblastoma clinical trial safety" --max-results 5
 ```
 
 Run the demo:
@@ -88,56 +150,42 @@ Run the demo:
 streamlit run streamlit_app.py
 ```
 
-Example queries:
+## Example Use Cases
 
-- `glioblastoma clinical trial safety`
-- `semaglutide safety signals`
-- `pembrolizumab trial evidence`
+- review recent literature for a disease mechanism or treatment topic
+- identify active or historical clinical trials for a drug or condition
+- inspect public adverse event signals for a medication
+- compare what different healthcare data sources contribute to the same query
 
-## Planned Milestones
+## Current Maturity
 
-### Milestone 1: PubMed Research Assistant
+This project is strong as an interview portfolio project and applied AI system prototype.
 
-- PubMed query module
-- article metadata extraction
-- citation-grounded summary
-- CLI demo
+It is not yet a production-grade healthcare AI platform.
 
-### Milestone 2: Multi-Source Agent
+Current limitations:
 
-- add ClinicalTrials.gov
-- add openFDA
-- route questions to the right tools
-- unify the output schema
-- normalize evidence, deduplicate repeated items, and add traceability
+- no LLM-based final synthesis yet
+- routing is heuristic rather than learned
+- ranking is heuristic rather than reranker-based
+- observability is lightweight rather than platform-level
+- no production deployment, cache, or rate-limit management layer
 
-### Milestone 3: Evaluation and Observability
+## Planned Next Steps
 
-- create an evaluation set
-- define retrieval and answer quality metrics
-- add tracing / logs
-- compare prompting or routing strategies
-- add source-level ranking and comparison views
+- add LLM-based grounded synthesis on top of retrieved evidence
+- improve routing and ranking strategies
+- expand the evaluation set
+- add stronger observability and tracing
+- package the system for cleaner deployment and demo sharing
 
-### Milestone 4: Demo and Portfolio Packaging
+## Resume Positioning
 
-- Streamlit web app
-- architecture diagram
-- screenshots and usage examples
-- resume-ready project bullets
+This project is best positioned as evidence for:
 
-## Suggested Resume Positioning
+- healthcare AI application engineering
+- AI agent workflow design
+- medical evidence retrieval and aggregation
+- applied AI product thinking
+- AI data analysis in healthcare-related contexts
 
-This project is intended to become the main portfolio evidence for:
-
-- AI agent and AI application roles
-- healthcare / medical LLM roles
-- AI data analysis roles
-- technically strong AI product roles
-
-## Development Principles
-
-- Start simple and ship an end-to-end path first
-- Prefer grounded outputs over impressive but unverifiable answers
-- Keep every major feature demonstrable
-- Build for resume value, GitHub credibility, and interview discussion quality
